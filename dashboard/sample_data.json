@@ -1,0 +1,165 @@
+{
+ "platform": "aws",
+ "daily": [
+  {
+   "date": "2026-01-09",
+   "video_id": "M5F70iQhF4o",
+   "video_title": "BOBIBOS — Bensin dari Tanaman Lokal, Solusi Energi Masa Depan?",
+   "sentiment": "negatif",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-01-09",
+   "video_id": "M5F70iQhF4o",
+   "video_title": "BOBIBOS — Bensin dari Tanaman Lokal, Solusi Energi Masa Depan?",
+   "sentiment": "netral",
+   "count": 2,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-02-09",
+   "video_id": "M5F70iQhF4o",
+   "video_title": "BOBIBOS — Bensin dari Tanaman Lokal, Solusi Energi Masa Depan?",
+   "sentiment": "netral",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-03-09",
+   "video_id": "UmVd5oJf8Tk",
+   "video_title": "Trend Olahraga : Kebutuhan atau FOMO ? | UMS Talk",
+   "sentiment": "netral",
+   "count": 6,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-03-09",
+   "video_id": "UmVd5oJf8Tk",
+   "video_title": "Trend Olahraga : Kebutuhan atau FOMO ? | UMS Talk",
+   "sentiment": "positif",
+   "count": 5,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-03-09",
+   "video_id": "z0zSJRkYKp8",
+   "video_title": "Hacker Muda:Virtual Lab Cyber Security Mahasiswa UMS Diakui Dunia | Podcast SKS",
+   "sentiment": "netral",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-03-09",
+   "video_id": "z0zSJRkYKp8",
+   "video_title": "Hacker Muda:Virtual Lab Cyber Security Mahasiswa UMS Diakui Dunia | Podcast SKS",
+   "sentiment": "positif",
+   "count": 2,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-05-09",
+   "video_id": "VBbIdegRj6k",
+   "video_title": "Profil Universitas Muhammadiyah Surakarta",
+   "sentiment": "netral",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-05-09",
+   "video_id": "meaAnTDM440",
+   "video_title": "LAUNCHING & PERESMIAN KLINIK UPAYA BERHENTI MEROKOK (UBM) MUHAMMADIYAH MEDICAL CENTER (MMC UMS)",
+   "sentiment": "netral",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-07-09",
+   "video_id": "UDukFCqCQSA",
+   "video_title": "Invasi AS Terhadap Venezuela",
+   "sentiment": "netral",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-07-09",
+   "video_id": "UDukFCqCQSA",
+   "video_title": "Invasi AS Terhadap Venezuela",
+   "sentiment": "positif",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-09-09",
+   "video_id": "Hk5CEYAhV0A",
+   "video_title": "Kalau menurutmu, merdeka adalah?",
+   "sentiment": "netral",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-09-09",
+   "video_id": "YXhhXAVAIS8",
+   "video_title": "PERSONAL DAN INDENTITAS DIRI DI RUANG DIGITAL BRANDING",
+   "sentiment": "positif",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-10-09",
+   "video_id": "A6ZWqyrHYks",
+   "video_title": "Maba UMS Unjuk Bakat",
+   "sentiment": "positif",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-11-09",
+   "video_id": "nKw_njdnbOM",
+   "video_title": "Menembus Batas",
+   "sentiment": "netral",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  },
+  {
+   "date": "2026-11-25",
+   "video_id": "iCoZyg4GRVc",
+   "video_title": "DISEMINASI & KULIAH UMUM \"Terobosan Hukum Akad IMBT Solusi AL-RAHN AL-ASHURY MHES UMS 2026",
+   "sentiment": "positif",
+   "count": 1,
+   "run_id": "20261209T004004Z"
+  }
+ ],
+ "batch": {
+  "run_id": "20261209T004004Z",
+  "fetched_at": "2026-12-09T00:40:04Z",
+  "source": "ytdlp",
+  "channel": "@tvums",
+  "max_videos": 50,
+  "max_comments_per_video": 50,
+  "videos_seen": 50,
+  "videos_processed": 50,
+  "videos_with_comments": 11,
+  "comments": 27,
+  "earliest_comment_date": "2026-01-09",
+  "latest_comment_date": "2026-11-25",
+  "ingest_errors": 0,
+  "model": "kamus v1 (AWS S3 + Lambda)"
+ },
+ "audit": [
+  {
+   "run_id": "20261209T004004Z",
+   "source_n": 27,
+   "raw_lines": 27,
+   "raw_unique_ids": 27,
+   "cleaned_unique": 27,
+   "rejected": 0,
+   "csv_total": 27,
+   "serving_total": 27,
+   "snapshot_comments": 27,
+   "status": "OK",
+   "verified_at": "2026-12-09T00:40:04Z",
+   "message": "N=27 raw=27 cleaned=27 csv=27 serving=27"
+  }
+ ]
+}

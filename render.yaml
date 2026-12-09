@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tvums-dashboard-glass
+    runtime: python
+    plan: free
+    rootDir: dashboard
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 120 app:app
+    envVars:
+      - key: DATA_BACKEND
+        value: sample
+      - key: SAMPLE_FILE
+        value: sample_data.json

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV UMS Analytics · Dashboard Sentimen AWS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="nav-shell">
+    <nav class="navbar glass-bar" aria-label="Navigasi utama">
+      <div class="nav-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="3"/>
+            <polyline points="17 2 12 7 7 2"/>
+            <path d="M8 14h2l1.5-2.5L13.5 16l1.5-2h1"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">TV UMS <strong>Analytics</strong></span>
+          <span class="brand-tag">AWS · Amazon S3</span>
+        </div>
+      </div>
+
+      <div class="nav-links" role="navigation" aria-label="Bagian dashboard">
+        <a href="#sec-ringkasan" class="nav-link active">Ringkasan</a>
+        <a href="#sec-grafik" class="nav-link">Tren &amp; Grafik</a>
+        <a href="#sec-video" class="nav-link">Video</a>
+        <a href="#sec-audit" class="nav-link">Audit AWS</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="freshness glass-chip" id="freshness" aria-live="polite">
+          <span class="pulse-dot"></span>
+          <span>Memuat…</span>
+        </div>
+        <button type="button" class="icon-btn glass-btn" id="btn-refresh" title="Muat ulang data dari server">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span class="btn-label">Segarkan</span>
+        </button>
+        <button type="button" class="icon-btn glass-btn" id="btn-export" title="Unduh ringkasan video sebagai CSV">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-label">Ekspor</span>
+        </button>
+        <button type="button" class="icon-btn glass-btn theme-btn" id="btn-theme" title="Ganti tema terang / gelap" aria-label="Ganti tema">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="wrap">
+    <section class="hero-intro glass-card" id="sec-ringkasan">
+      <div class="hero-copy">
+        <div class="hero-badges">
+          <span class="hero-pill">YouTube Channel Intelligence</span>
+          <span class="hero-pill muted-pill">Batch Harian · Non Real-Time</span>
+        </div>
+        <h1>Sentimen Publik <span class="text-grad">TV UMS</span></h1>
+        <p class="sub">Pemantauan opini penonton pada komentar publik tingkat atas menggunakan pipeline AWS (Lambda / EC2, Amazon S3 &amp; App Runner). Cocokkan video melalui <code>video_id</code> jika judul diterjemahkan.</p>
+        <div class="hero-highlights">
+          <span>✦ Klasifikasi Leksikon + Negasi</span>
+          <span>✦ Rekonsiliasi 5 Titik Periksa</span>
+          <span>✦ Data Lake Amazon S3 (Bronze/Gold)</span>
+        </div>
+      </div>
+      <div class="hero-telemetry" id="hero-meta"></div>
+    </section>
+    <form class="filters glass-card" id="filters" aria-label="Filter dashboard">
+      <label class="field grow">
+        <span>Filter Video</span>
+        <select id="f-video"><option value="">Semua video</option></select>
+      </label>
+
+      <div class="field">
+        <span>Sentimen</span>
+        <div class="seg seg-sent" role="radiogroup" aria-label="Filter sentimen">
+          <button type="button" data-sentiment="" class="on">Semua</button>
+          <button type="button" data-sentiment="positif">Positif</button>
+          <button type="button" data-sentiment="netral">Netral</button>
+          <button type="button" data-sentiment="negatif">Negatif</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span>Periode Komentar</span>
+        <div class="seg seg-range" role="radiogroup" aria-label="Periode">
+          <button type="button" data-range="30">30 hari</button>
+          <button type="button" data-range="365">1 tahun</button>
+          <button type="button" data-range="1095">3 tahun</button>
+          <button type="button" data-range="all" class="on">Semua</button>
+        </div>
+      </div>
+
+      <label class="field"><span>Dari</span><input type="date" id="f-start"></label>
+      <label class="field"><span>Sampai</span><input type="date" id="f-end"></label>
+
+      <div class="field">
+        <span>&nbsp;</span>
+        <button type="button" class="glass-btn reset-btn" id="btn-reset">Reset</button>
+      </div>
+    </form>
+
+    <section class="kpis" id="kpis" aria-label="Ringkasan KPI"></section>
+
+    <section class="grid main-charts" id="sec-grafik">
+      <article class="card glass-card">
+        <header class="card-h">
+          <div>
+            <h2>Tren Volume &amp; Sentimen per Bulan</h2>
+            <p class="card-sub">Distribusi komentar bulanan berdasarkan klasifikasi kamus</p>
+          </div>
+          <div class="card-controls">
+            <div class="mini-seg" role="group" aria-label="Tipe grafik">
+              <button type="button" id="mode-bar" class="on">Batang</button>
+              <button type="button" id="mode-line">Garis</button>
+            </div>
+            <button class="link-btn" type="button" id="toggle-table" aria-pressed="false">Lihat tabel</button>
+          </div>
+        </header>
+        <div class="legend" id="legend"></div>
+        <div id="trend" class="chart" role="img" aria-label="Grafik tren komentar per bulan menurut sentimen"></div>
+        <div id="trend-table" class="table-wrap" hidden></div>
+      </article>
+
+      <article class="card glass-card">
+        <header class="card-h">
+          <div>
+            <h2>Proporsi &amp; Skor Sentimen</h2>
+            <p class="card-sub">Komposisi keseluruhan &amp; indeks sentimen bersih</p>
+          </div>
+        </header>
+        <div class="donut-layout">
+          <div id="donut-chart" class="donut-box" role="img" aria-label="Diagram donat proporsi sentimen"></div>
+          <div id="sentiment-meter" class="meter-box"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid two-eq" id="sec-aktivitas">
+      <article class="card glass-card">
+        <header class="card-h">
+          <div>
+            <h2>Aktivitas Komentar per Hari</h2>
+            <p class="card-sub">Pola interaksi penonton berdasarkan hari dalam seminggu</p>
+          </div>
+        </header>
+        <div id="weekday-chart" class="chart-sm"></div>
+      </article>
+
+      <article class="card glass-card">
+        <header class="card-h">
+          <div>
+            <h2>Apa Artinya Bagi Pengelola Kanal?</h2>
+            <p class="card-sub">Rekomendasi tindak lanjut berbasis data batch saat ini</p>
+          </div>
+        </header>
+        <div class="table-wrap">
+          <table id="insights">
+            <thead><tr><th>Fokus</th><th>Temuan</th><th>Langkah Disarankan</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid two-eq" id="sec-video">
+      <article class="card glass-card">
+        <header class="card-h">
+          <div>
+            <h2>Video dengan Komentar Negatif untuk Ditinjau</h2>
+            <p class="card-sub">Antrean tinjauan manual (diurutkan dari komentar terbanyak)</p>
+          </div>
+          <span class="badge-count" id="neg-badge">0 video</span>
+        </header>
+        <div class="table-wrap">
+          <table id="neg">
+            <thead><tr><th>Judul video</th><th>video_id</th><th class="num">Total</th><th class="num">Negatif</th><th class="num">Rasio</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card glass-card">
+        <header class="card-h">
+          <div>
+            <h2>Top 10 Video Menurut Komentar</h2>
+            <p class="card-sub">Diurutkan berdasarkan total komentar sampel terambil</p>
+          </div>
+        </header>
+        <div class="table-wrap">
+          <table id="top">
+            <thead><tr><th>#</th><th>Judul video</th><th class="num">Komentar</th><th>Komposisi</th><th class="num">Skor</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="card glass-card full-card">
+      <header class="card-h">
+        <div>
+          <h2>Eksplorasi Semua Video</h2>
+          <p class="card-sub">Cari dan urutkan seluruh video yang tercakup pada filter aktif</p>
+        </div>
+        <div class="search-box">
+          <input type="search" id="video-search" placeholder="Cari judul atau video_id…" aria-label="Cari video">
+        </div>
+      </header>
+      <div class="table-wrap max-h-table">
+        <table id="all-videos">
+          <thead>
+            <tr>
+              <th data-sort="title" class="sortable">Judul Video ↕</th>
+              <th>video_id</th>
+              <th data-sort="total" class="num sortable">Total ↕</th>
+              <th data-sort="positif" class="num sortable">Positif ↕</th>
+              <th data-sort="netral" class="num sortable">Netral ↕</th>
+              <th data-sort="negatif" class="num sortable">Negatif ↕</th>
+              <th data-sort="net_score" class="num sortable">Net Score ↕</th>
+              <th>Komposisi</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid two-eq" id="sec-audit">
+      <article class="card glass-card">
+        <header class="card-h">
+          <div>
+            <h2>Kualitas &amp; Cakupan Data Batch Terbaru</h2>
+            <p class="card-sub">Metadata ingestion &amp; parameter sampling</p>
+          </div>
+        </header>
+        <div class="table-wrap">
+          <table id="quality">
+            <thead><tr><th>Aspek</th><th>Nilai</th><th>Catatan</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card glass-card">
+        <header class="card-h">
+          <div>
+            <h2>Rekonsiliasi N di Lima Titik Periksa</h2>
+            <p class="card-sub">Verifikasi integritas jumlah komentar dari sumber hingga serving</p>
+          </div>
+        </header>
+        <ol class="checkpoints" id="checkpoints"></ol>
+        <p class="muted small audit-note" id="audit-note"></p>
+        <div id="audit-history" class="audit-history"></div>
+      </article>
+    </section>
+
+    <section class="card glass-card note">
+      <div class="note-grid">
+        <div>
+          <h2>Cara Membaca Hasil</h2>
+          <p>Komentar tidak mewakili seluruh penonton kanal. Sentimen adalah prediksi berbasis kamus leksikon yang belum diuji akurasinya terhadap label manusia; label netral sering berarti tidak ada kata kamus yang dikenali. Panel negatif adalah antrean tinjauan manual, bukan penetapan masalah. Angka berlaku untuk komentar sampel pada batch yang tercantum.</p>
+        </div>
+        <div class="gcp-stack">
+          <h3>Arsitektur Pipeline AWS</h3>
+          <div class="stack-pills">
+            <span>EventBridge (08.00 WIB)</span>
+            <span>→</span>
+            <span>Lambda / EC2 Ingest</span>
+            <span>→</span>
+            <span>S3 Bronze (JSONL)</span>
+            <span>→</span>
+            <span>S3 Gold (CSV)</span>
+            <span>→</span>
+            <span>S3 Serving JSON</span>
+            <span>→</span>
+            <span>EC2 / App Runner Dashboard</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="tooltip glass-tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
